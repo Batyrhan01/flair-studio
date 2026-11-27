@@ -97,6 +97,15 @@ footer.closing > .wrap { grid-template-rows: auto auto; height: auto; }
 footer.closing .closing__cta { min-height: max-content; }
 footer.closing.footer--visit { min-height: 0; height: auto; }
 #otzyvy { min-height: 0; height: auto; }
+.wa-book { margin-top: 8px; padding: 24px; background: var(--surface); border-radius: var(--r-lg); }
+.wa-book__h { grid-column: 1 / -1; font: 400 20px/28px var(--font-display); }
+.wa-book .field :is(input, select) { background: var(--bg); }
+.wa-book__total { grid-column: 1 / -1; }
+.wb-err { font: 500 14px/1.4 var(--font-text); color: #8a2a1c; }
+.wb-err[hidden] { display: none; }
+.wa-book [aria-invalid="true"] { border: 2px solid #8a2a1c; }
+.wa-book .btn-row .btn { width: 100%; }
+#visit .visit { gap: 20px; }
 @media (min-width: 1024px) { footer.closing.footer--visit { padding-top: 184px; } }
 .closing__cta.close--word .close__word { margin-top: 0; }
 .closing__cta.close--word .close__word { font-size: clamp(44px, 9.6vw, 138px); letter-spacing: .02em; line-height: 1; }
@@ -185,9 +194,18 @@ footer.closing.footer--visit { min-height: 0; height: auto; }
           <div class="visit__col"><dl class="hours" data-tz="Asia/Almaty"><dt data-days="mon-sun">Каждый день</dt><dd>10:00–22:00</dd></dl></div>
         </div>
         <ul class="visit__rows">
-          <li><span>WhatsApp</span><a class="link" href="https://wa.me/77013020696?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BB%20Flair%20Studio.%20%D0%94%D0%B0%D1%82%D0%B0%3A%20%2C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3A%20%2C%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B0%D1%81%D0%BE%D0%B2%3A%20." target="_blank" rel="noopener">Написать с готовым текстом</a></li>
           <li><span>С питомцами</span><span>Можно, у входа встречает кот</span></li>
         </ul>
+        <form class="form wa-book" id="wa-book" novalidate aria-labelledby="wa-book-h">
+          <p id="wa-book-h" class="wa-book__h">Бронь в WhatsApp</p>
+          <div class="field"><label for="wb-date">Дата</label><input id="wb-date" name="date" type="text" autocomplete="off" placeholder="Например, 5 декабря" aria-describedby="wb-date-err"><span class="wb-err" id="wb-date-err" hidden>Напишите, на какой день нужен зал</span></div>
+          <div class="field"><label for="wb-start">Начало</label><select id="wb-start" name="start"><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option selected>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+          <div class="field"><label for="wb-hours">Сколько часов</label><select id="wb-hours" name="hours" aria-describedby="wb-hours-err"><option value="1">1 час</option><option value="1.5">1,5 часа</option><option value="2">2 часа</option><option value="3">3 часа</option><option value="4">4 часа</option><option value="5">5 часов</option><option value="6">6 часов</option><option value="7">7 часов</option><option value="8">8 часов</option></select><span class="wb-err" id="wb-hours-err" hidden>Студия работает до 22:00, выберите время раньше</span></div>
+          <div class="field"><label for="wb-grim">Гримёрная</label><select id="wb-grim" name="grim"><option value="0">Не нужна</option><option value="1">Нужна на час</option></select></div>
+          <p class="wa-book__total" aria-live="polite">По прайсу: <b id="wb-total">14 000 ₸</b></p>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Отправить в WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></button></div>
+          <p class="t-small muted">Откроется WhatsApp студии с готовым текстом, останется нажать «Отправить».</p>
+        </form>
       </div>
       <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1; --pos: 50% 35%"><img src="img/resepshen.webp" width="1100" height="1466" alt="Стена ресепшена с надписью FLAIR STUDIO, часами, фотографиями и цветами на стойке" loading="lazy" data-source="client" data-subject="ресепшен"></figure>
     </div>
@@ -356,6 +374,33 @@ footer.closing.footer--visit { min-height: 0; height: auto; }
   function measure() { width = cards[0].offsetWidth; paint(); }
   new ResizeObserver(measure).observe(frame);
   select(0); measure();
+})();
+</script>
+<script>
+(function () {
+  var f = document.getElementById('wa-book'); if (!f) return;
+  var P = { '1': 14000, '1.5': 21000, '2': 28000, '3': 35000, '4': 44000, '5': 55000, '6': 66000, '7': 77000, '8': 88000 };
+  var date = f.date, start = f.start, hours = f.hours, grim = f.grim, total = document.getElementById('wb-total');
+  var dErr = document.getElementById('wb-date-err'), hErr = document.getElementById('wb-hours-err');
+  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸'; }
+  function sum() { return P[hours.value] + (grim.value === '1' ? 7000 : 0); }
+  function late() { var t = start.value.split(':'); return (+t[0] + t[1] / 60 + parseFloat(hours.value)) > 22; }
+  function update() {
+    total.textContent = money(sum());
+    var bad = late(); hErr.hidden = !bad; hours.setAttribute('aria-invalid', String(bad));
+  }
+  [start, hours, grim].forEach(function (el) { el.addEventListener('change', update); });
+  date.addEventListener('input', function () { if (date.value.trim()) { dErr.hidden = true; date.setAttribute('aria-invalid', 'false'); } });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); update();
+    if (!date.value.trim()) { dErr.hidden = false; date.setAttribute('aria-invalid', 'true'); date.focus(); return; }
+    if (late()) { hours.focus(); return; }
+    var h = hours.options[hours.selectedIndex].text;
+    var text = 'Здравствуйте! Хочу забронировать зал Flair Studio на ' + date.value.trim() + ', с ' + start.value + ', ' + h +
+      (grim.value === '1' ? ', плюс гримёрная на час' : '') + '. По прайсу выходит ' + money(sum()) + '. Это время свободно?';
+    window.open('https://wa.me/77013020696?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+  update();
 })();
 </script>
 <script type="module" src="assets/system.js"></script>
