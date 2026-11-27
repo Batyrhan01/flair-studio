@@ -70,10 +70,33 @@
 .close-acts > .btn { grid-column: 1 / span 6; width: 100%; }
 .close-acts > .link { grid-column: 7 / span 6; justify-self: start; }
 .footer__address { overflow-wrap: anywhere; }
+.cf { --cf-card: clamp(180px, 22vw, 300px); }
+.cf__stage { position: relative; }
+.cf__frame { overflow: hidden; padding: 40px 0; cursor: grab; touch-action: pan-y; outline: none; border-radius: var(--r-lg); perspective: calc(var(--cf-card) * 3); }
+.cf__frame:active { cursor: grabbing; }
+.cf__frame:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+.cf__track { position: relative; height: var(--cf-card); transform-style: preserve-3d; user-select: none; -webkit-user-select: none; }
+.cf__card { position: absolute; left: 50%; top: 0; width: var(--cf-card); aspect-ratio: 1; overflow: hidden; border-radius: 16px; background: var(--surface); box-shadow: 0 18px 40px -18px rgba(29,24,21,.45); will-change: transform; transform: translateX(-50%); }
+.cf__card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.cf__nav { position: absolute; top: 50%; z-index: 200; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); cursor: pointer; transition: background-color .2s, transform .15s; }
+.cf__nav:hover { background: var(--surface); }
+.cf__nav:active { transform: translateY(-50%) scale(.95); }
+.cf__nav--prev { left: 0; } .cf__nav--next { right: 0; }
+.cf__cap { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: 8px; }
+.cf__title { font: 400 22px/1.3 var(--font-display); }
+.cf__sub { margin-top: 4px; color: var(--muted); font-size: 15px; }
+.cf__meta { width: 100%; max-width: 280px; margin-top: 24px; font-size: 15px; }
+.cf__meta > div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-top: 1px solid var(--line); }
+.cf__meta dt { color: var(--muted); } .cf__meta dd { margin: 0; font-weight: 500; }
+.cf__cap.is-new .cf__title { animation: cf-in .3s ease both; }
+@keyframes cf-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 639px) { .cf { --cf-card: 58vw; } .cf__frame { padding: 24px 0; } }
+@media (prefers-reduced-motion: reduce) { .cf__cap.is-new .cf__title { animation: none; } }
 .hours dd { white-space: nowrap; }
 footer.closing > .wrap { grid-template-rows: auto auto; height: auto; }
 footer.closing .closing__cta { min-height: max-content; }
-.closing__cta.close--word .close__word { margin-top: 24px; }
+footer.closing.footer--visit { min-height: 0; height: auto; }
+.closing__cta.close--word .close__word { margin-top: 0; }
 .closing__cta.close--word .close__word { font-size: clamp(44px, 9.6vw, 138px); letter-spacing: .02em; line-height: 1; }
 @media (max-width: 1023px) { #visit .pl-photo { grid-column: 1 / -1; width: 100%; align-self: stretch; flex: none; } #visit .pl-photo > img { width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: none; } .zones > .span-4 { grid-column: auto / span 4; } .groups > .span-4 { grid-column: 1 / -1; } }
 @media (max-width: 639px) {
@@ -115,6 +138,36 @@ footer.closing .closing__cta { min-height: max-content; }
         <div class="btn-row"><a class="btn btn--primary" href="https://n1153956.alteg.io/" target="_blank" rel="noopener">Забронировать онлайн<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       </div>
     </div></div>
+  </section>
+
+  <section class="section" id="kadry" aria-labelledby="kadry-h">
+    <div class="wrap">
+      <div class="grid head-row"><h2 id="kadry-h" class="span-6">Зал по кадрам</h2><p class="span-6 start-7">Листайте мышкой, пальцем или стрелками. Все кадры из карточки студии в 2ГИС.</p></div>
+      <div class="cf" role="region" aria-roledescription="карусель" aria-label="Фото зала Flair Studio">
+        <div class="cf__stage">
+          <div class="cf__frame" tabindex="0"><div class="cf__track">
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="1 из 11" data-title="Белая циклорама" data-zone="Циклорама"><img src="img/cf/ciklorama.webp" width="640" height="640" alt="Белая циклорама, рядом софтбокс и лёгкая ткань" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="2 из 11" data-title="Свет и софтбокс" data-zone="Циклорама"><img src="img/cf/softboks.webp" width="640" height="640" alt="Модель в чёрном платье на циклораме под большим софтбоксом" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="3 из 11" data-title="Белые ткани" data-zone="Ткани и фоны"><img src="img/cf/tkani.webp" width="640" height="640" alt="Угол зала в белых тканях, свисающих с потолка" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="4 из 11" data-title="Тканевый фон" data-zone="Ткани и фоны"><img src="img/cf/tkan-chernaya.webp" width="640" height="640" alt="Модель в чёрном платье на фоне серой ткани" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="5 из 11" data-title="Кресло и картина" data-zone="Мебель"><img src="img/cf/kreslo.webp" width="640" height="640" alt="Кресло из кожи и металла, столик из спила и картина на паркете" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="6 из 11" data-title="Тёмный угол" data-zone="Мебель"><img src="img/cf/temnaya.webp" width="640" height="640" alt="Чёрные кожаные кресла у тёмной шторы" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="7 из 11" data-title="Стол из спила" data-zone="Реквизит"><img src="img/cf/stol.webp" width="640" height="640" alt="Стол из спила с книгами, чашкой и веткой в вазе" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="8 из 11" data-title="Лампа-шар" data-zone="Реквизит"><img src="img/cf/lampa.webp" width="640" height="640" alt="Лампа-шар и чёрный кожаный диван" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="9 из 11" data-title="Сухоцветы" data-zone="Реквизит"><img src="img/cf/suhocvet.webp" width="640" height="640" alt="Букет сухоцветов в плетёной вазе на постели" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="10 из 11" data-title="Солнечные полосы" data-zone="Свет из окон"><img src="img/cf/podushka.webp" width="640" height="640" alt="Чёрная кожаная подушка в полосах солнца" draggable="false" loading="lazy"></div>
+          <div class="cf__card" role="group" aria-roledescription="слайд" aria-label="11 из 11" data-title="Ресепшен" data-zone="Вход"><img src="img/cf/resepshen.webp" width="640" height="640" alt="Стена ресепшена с надписью FLAIR STUDIO и цветами на стойке" draggable="false" loading="lazy"></div>
+          </div></div>
+          <button class="cf__nav cf__nav--prev" type="button" aria-label="Предыдущий кадр"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="cf__nav cf__nav--next" type="button" aria-label="Следующий кадр"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="cf__cap" aria-live="polite">
+          <p class="cf__title"></p>
+          <p class="cf__sub">Flair Studio</p>
+          <dl class="cf__meta"><div><dt>Зона</dt><dd class="cf__zone"></dd></div><div><dt>Аренда зала</dt><dd>14&nbsp;000&nbsp;₸ в час</dd></div><div><dt>Часы</dt><dd>10:00–22:00</dd></div></dl>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
@@ -216,15 +269,10 @@ footer.closing .closing__cta { min-height: max-content; }
   </section>
 </main>
 
-<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--visit" id="contact" aria-label="Адрес и контакты">
   <div class="wrap">
     <div class="closing__cta close--word">
-      <div class="section-head"><h2 id="close-h">Бронь онлайн, каждый день</h2>
-        <div class="close-lines"><p>Вы выбираете начало и длительность съёмки, студия сама добавит 15 минут до и 15 после. Бронь подтверждается оплатой.</p><p>Визажиста в студии нет, можно прийти со своим. Фотографа тоже можно привести своего.</p></div>
-      </div>
-      <div class="close-acts"><a class="btn btn--primary btn--xl" href="https://n1153956.alteg.io/" target="_blank" rel="noopener">Забронировать онлайн<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="link" href="https://wa.me/77013020696?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BB%20Flair%20Studio.%20%D0%94%D0%B0%D1%82%D0%B0%3A%20%2C%20%D0%B2%D1%80%D0%B5%D0%BC%D1%8F%3A%20%2C%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%87%D0%B0%D1%81%D0%BE%D0%B2%3A%20." target="_blank" rel="noopener">Спросить в WhatsApp</a></div>
-      <!-- Перенос записи (сторис 10.2025: первый раз бесплатно, второй 5 000 ₸, третий нельзя) не поставлен: уточнить у студии. -->
-      <p class="close__word" aria-hidden="true">FLAIR STUDIO</p>
+      <p class="close__word">FLAIR STUDIO</p>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -241,6 +289,73 @@ footer.closing .closing__cta { min-height: max-content; }
 </footer>
 <nav class="actionbar" aria-label="Быстрая бронь"><a class="btn btn--primary" href="https://n1153956.alteg.io/" target="_blank" rel="noopener">Забронировать онлайн</a></nav>
 <script>(function(){var el=document.getElementById("open-now");if(!el)return;var d=new Date(Date.now()+5*3600e3);var m=d.getUTCHours()*60+d.getUTCMinutes();el.textContent=(m>=600&&m<1320)?"Сейчас открыто, до 22:00":(m<600?"Сейчас закрыто, откроется в 10:00":"Сейчас закрыто, откроется завтра в 10:00");})();</script>
+<script>
+(function () {
+  var root = document.querySelector('.cf'); if (!root) return;
+  var frame = root.querySelector('.cf__frame'), cards = [].slice.call(root.querySelectorAll('.cf__card'));
+  var cap = root.querySelector('.cf__cap'), title = root.querySelector('.cf__title'), zone = root.querySelector('.cf__zone');
+  var count = cards.length, rotate = 44, depth = 0.6, falloff = 0.56, fade = 0.1, gap = 0.05;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pos = 0, target = 0, width = 0, raf = null, drag = null, selected = -1;
+  function indexAt(p) { return ((Math.round(p) % count) + count) % count; }
+  function select(i) {
+    if (i === selected) return; selected = i;
+    title.textContent = cards[i].dataset.title; zone.textContent = cards[i].dataset.zone;
+    cap.classList.remove('is-new'); void cap.offsetWidth; cap.classList.add('is-new');
+  }
+  function paint() {
+    if (!width) return;
+    var pitch = width * (1 + gap);
+    cards.forEach(function (card, i) {
+      var off = i - pos; off = ((off % count) + count) % count; if (off > count / 2) off -= count;
+      var d = Math.abs(off), ramp = Math.pow(d, falloff), tilt = Math.min(rotate * ramp, 82) * Math.sign(off);
+      card.style.transform = 'translateX(calc(-50% + ' + (off * pitch) + 'px)) translateZ(' + (-depth * width * ramp) + 'px) rotateY(' + (-tilt) + 'deg)';
+      var edge = Math.min(1, Math.max(0, count / 2 - d));
+      card.style.opacity = String(Math.max(0, 1 - fade * d) * edge);
+      card.style.zIndex = String(100 - Math.round(d));
+    });
+  }
+  function settle(t) {
+    if (raf !== null) cancelAnimationFrame(raf);
+    target = t; select(indexAt(t));
+    if (reduce) { pos = t; paint(); raf = null; return; }
+    (function step() {
+      var rem = target - pos;
+      if (Math.abs(rem) < 0.0004) { pos = target; paint(); raf = null; return; }
+      pos += rem * 0.16; paint(); raf = requestAnimationFrame(step);
+    })();
+  }
+  function nudge(by) { settle(Math.round(target) + by); }
+  frame.addEventListener('pointerdown', function (e) {
+    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+    frame.setPointerCapture(e.pointerId); target = pos;
+    drag = { id: e.pointerId, x: e.clientX, pos: pos, v: 0, t: performance.now() };
+  });
+  frame.addEventListener('pointermove', function (e) {
+    if (!drag || drag.id !== e.pointerId) return;
+    var pitch = width * (1 + gap); if (!pitch) return;
+    var now = performance.now(), prev = pos;
+    pos = drag.pos - (e.clientX - drag.x) / pitch;
+    drag.v = ((pos - prev) / Math.max(now - drag.t, 1)) * 1000; drag.t = now;
+    select(indexAt(pos)); paint();
+  });
+  function end(e) {
+    if (!drag || drag.id !== e.pointerId) return;
+    var carried = Math.max(-2, Math.min(2, drag.v * 0.18)); drag = null;
+    settle(Math.round(pos + carried));
+  }
+  frame.addEventListener('pointerup', end); frame.addEventListener('pointercancel', end);
+  frame.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); nudge(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); nudge(1); }
+  });
+  root.querySelector('.cf__nav--prev').addEventListener('click', function () { nudge(-1); });
+  root.querySelector('.cf__nav--next').addEventListener('click', function () { nudge(1); });
+  function measure() { width = cards[0].offsetWidth; paint(); }
+  new ResizeObserver(measure).observe(frame);
+  select(0); measure();
+})();
+</script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
